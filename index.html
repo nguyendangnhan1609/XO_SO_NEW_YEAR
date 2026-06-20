@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRYCEN NEW YEAR PARTY 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: url('/background/bg1.jpg') center/cover fixed;
+            color: #fff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── OVERLAY nhẹ ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(60,0,0,0.12);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(135deg, #7a0000 0%, #004200 100%);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .logo img {
+            height: 72px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255,215,0,0.4));
+        }
+
+        .title {
+            text-align: center;
+            flex: 1;
+        }
+
+        .title h1 {
+            font-size: clamp(1.8rem, 4vw, 3.6rem);
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.9), 0 0 50px rgba(255,215,0,0.4);
+            letter-spacing: 4px;
+        }
+
+        .title p {
+            font-size: clamp(0.7rem, 1.5vw, 1rem);
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 5px;
+            margin-top: 4px;
+        }
+
+        /* ── PRIZE MARQUEE ── */
+        .marquee-container {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(90deg, #8B0000, #6d0000, #8B0000);
+            border-top: 2px solid #FFD700;
+            border-bottom: 2px solid #FFD700;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        .marquee-track img {
+            height: 110px;
+            width: 150px;
+            object-fit: cover;
+            margin: 0 14px;
+            border-radius: 10px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 12px rgba(255,215,0,0.3);
+        }
+
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ── MAIN CONTENT ── */
+        .main {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 24px;
+            padding: 28px 36px;
+        }
+
+        /* ── GAME PANEL (left) ── */
+        .game-panel {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+        }
+
+        /* ── NUMBER BOXES ── */
+        .spin-section {
+            background: linear-gradient(160deg, #8B0000 0%, #5c0000 100%);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 36px 40px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.2);
+        }
+
+        .spin-section .section-label {
+            color: #FFD700;
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .number-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .number-box {
+            width: 130px;
+            height: 170px;
+            background: linear-gradient(180deg, #4a0000 0%, #300000 100%);
+            border: 4px solid #FF6600;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 900;
+            color: #ccc;
+            font-family: 'Courier New', monospace;
+            transition: border-color 0.3s, background 0.3s, color 0.3s;
+        }
+
+        .number-box.spinning {
+            border-color: #FFD700;
+            color: #FFD700;
+            animation: pulse-glow 0.4s ease-in-out infinite alternate;
+        }
+
+        .number-box.locked {
+            border-color: #00EE55;
+            background: linear-gradient(180deg, #003d00 0%, #002600 100%);
+            color: #00FF66;
+            text-shadow: 0 0 16px rgba(0,255,102,0.9);
+            animation: lock-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 12px rgba(255,215,0,0.5); }
+            to   { box-shadow: 0 0 40px rgba(255,215,0,1), 0 0 80px rgba(255,215,0,0.4); }
+        }
+
+        @keyframes lock-pop {
+            0%   { transform: scale(0.85); }
+            60%  { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* ── WINNER DISPLAY ── */
+        .winner-display {
+            background: linear-gradient(135deg, #7a4d00 0%, #5c3500 100%);
+            border: 2px solid #FFD700;
+            border-radius: 14px;
+            padding: 24px 40px;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .winner-display .label {
+            color: #FFE066;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        .winner-display .winner-part {
+            background: rgba(255,215,0,0.25);
+            border: 1px solid #FFD700;
+            border-radius: 20px;
+            padding: 3px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #FFE066;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            min-height: 24px;
+        }
+
+        .winner-display .winner-name {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 18px rgba(255,215,0,0.6);
+            transition: all 0.4s;
+        }
+
+        .winner-display .winner-ticket {
+            font-size: 1.5rem;
+            color: #FFD700;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            margin-top: 6px;
+            letter-spacing: 8px;
+        }
+
+        /* ── BUTTONS ── */
+        .btn-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-spin {
+            background: linear-gradient(135deg, #CC0000, #FF3333);
+            color: #fff;
+            border: none;
+            padding: 16px 52px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 24px rgba(204,0,0,0.7);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+        }
+
+        .btn-spin:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 36px rgba(204,0,0,0.9);
+        }
+
+        .btn-spin:active:not(:disabled) { transform: scale(0.97); }
+        .btn-spin:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #006400, #00AA33);
+            color: #fff;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(0,100,0,0.6);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,170,50,0.8);
+        }
+
+        .btn-divider {
+            background: linear-gradient(135deg, #B8860B, #FFD700);
+            color: #3a1a00;
+            border: none;
+            padding: 16px 28px;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(184,134,11,0.6);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-divider:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(255,215,0,0.8);
+        }
+
+        /* ── DIVIDER GIẢI ── */
+        .result-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0;
+        }
+
+        .result-divider::before,
+        .result-divider::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+
+        .result-divider span {
+            color: #FFD700;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(255,215,0,0.6);
+        }
+
+        /* ── RESULTS PANEL (right) ── */
+        .results-panel {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 320px);  /* ← tăng/giảm số 220px */
+            position: sticky;
+            top: 16px;
+        }
+
+        .results-section {
+            background: linear-gradient(160deg, #004d00 0%, #003000 100%);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 22px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .results-section h3 {
+            color: #FFD700;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-align: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255,215,0,0.25);
+            flex-shrink: 0;
+        }
+
+        .results-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            scroll-behavior: smooth;
+            min-height: 0;
+        }
+
+        .result-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: rgba(255,215,0,0.12);
+            border-left: 4px solid #FFD700;
+            border-radius: 10px;
+            padding: 12px 14px;
+            animation: slide-in 0.4s ease forwards;
+        }
+
+        .result-item-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-item-bottom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 34px;
+        }
+
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateX(20px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .result-item .idx {
+            color: #FFD700;
+            font-weight: 900;
+            font-size: 1rem;
+            min-width: 28px;
+        }
+
+        .result-item .rname {
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .result-item .rpart {
+            background: rgba(255,215,0,0.2);
+            border: 1px solid rgba(255,215,0,0.5);
+            border-radius: 10px;
+            padding: 2px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #FFE066;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .result-item .rticket {
+            color: #FFD700;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+        }
+
+        .empty-msg {
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 30px 0;
+            letter-spacing: 2px;
+        }
+
+        /* ── FIREWORK ── */
+        .firework-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fw-explode 1.2s ease-out forwards;
+        }
+
+        @keyframes fw-explode {
+            0%   { transform: scale(0); opacity: 1; }
+            60%  { transform: scale(4); opacity: 0.8; }
+            100% { transform: scale(8); opacity: 0; }
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 3px; }
+
+        @media (max-width: 1024px) {
+            .number-box { width: 100px; height: 136px; font-size: 4rem; }
+        }
+
+        @media (max-width: 820px) {
+            .main { flex-direction: column; padding: 16px; }
+            .number-box { width: 70px; height: 95px; font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+    <div class="logo">
+        <img src="/logo/logo.png" alt="Logo Công Ty">
+    </div>
+    <div class="title">
+        <h1>BRYCEN NEW YEAR PARTY 2026</h1>
+        <p>CHƯƠNG TRÌNH XỔ SỐ MAY MẮN - XUÂN 2026</p>
+    </div>
+    <div style="width:100px"></div>
+</div>
+
+<!-- ── PRIZE MARQUEE ── -->
+<div class="marquee-container">
+    <div class="marquee-track" id="marqueeTrack">
+        <img src="/images/image.png"      alt="Giải Thưởng">
+        <img src="/images/image(1).png"   alt="Giải Thưởng 1">
+        <img src="/images/image(2).png"   alt="Giải Thưởng 2">
+        <img src="/images/image(3).png"   alt="Giải Thưởng 3">
+        <img src="/images/image(4).png"   alt="Giải Thưởng 4">
+        <img src="/images/PMH.png"   alt="Giải Thưởng 5">
+        <img src="/images/lau_dien.png"   alt="Giải Thưởng 6">
+        <img src="/images/nem.jfif"   alt="Giải Thưởng 7">
+        
+        <!-- duplicate for seamless loop -->
+        <img src="/images/image.png"      alt="Giải Thưởng">
+        <img src="/images/image(1).png"   alt="Giải Thưởng 1">
+        <img src="/images/image(2).png"   alt="Giải Thưởng 2">
+        <img src="/images/image(3).png"   alt="Giải Thưởng 3">
+        <img src="/images/image(4).png"   alt="Giải Thưởng 4">
+        <img src="/images/PMH.png"   alt="Giải Thưởng 5">
+        <img src="/images/lau_dien.png"   alt="Giải Thưởng 6">
+        <img src="/images/nem.jfif"   alt="Giải Thưởng 7">
+    </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+    <!-- GAME PANEL -->
+    <div class="game-panel">
+
+        <!-- Spinning Numbers + Winner -->
+        <div class="spin-section">
+            <div class="section-label">🎰 SỐ TRÚNG THƯỞNG</div>
+            <div class="number-boxes">
+                <div class="number-box" id="box0">-</div>
+                <div class="number-box" id="box1">-</div>
+                <div class="number-box" id="box2">-</div>
+                <div class="number-box" id="box3">-</div>
+                <div class="number-box" id="box4">-</div>
+            </div>
+            <div class="winner-display">
+                <div class="label">NGƯỜI TRÚNG THƯỞNG</div>
+                <div class="winner-part" id="winnerPart"></div>
+                <div class="winner-name" id="winnerName">---</div>
+                <div class="winner-ticket" id="winnerTicket"></div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-row">
+            <button class="btn-spin" id="btnSpin" onclick="startSpin()">🎰 SPIN</button>
+            <button class="btn-divider" onclick="addDivider()">🏅 Add divider</button>
+            <button class="btn-reset" onclick="resetGame()">🔄 RESET</button>
+        </div>
+
+    </div>
+
+    <!-- RESULTS PANEL -->
+    <div class="results-panel">
+        <div class="results-section">
+            <h3>🏆 DANH SÁCH TRÚNG THƯỞNG</h3>
+            <div class="results-list" id="resultsList">
+                <div class="empty-msg">Chưa có kết quả</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// ────────────────────────────────────────────
+//  DATA
+// ────────────────────────────────────────────
+const EMPLOYEES = [
+{ id: "BRYCENTV506", name: "HUỲNH THỊ HẠNH" ,part: "SHM"},	
+{ id: "BRYCENTV521", name: "NGUYỄN THỊ TUẤT" ,part: "ADS3"},	
+{ id: "BRYCENTV558", name: "NGUYỄN TRẦN NHẬT QUỲNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV508", name: "TRẦN CÔNG TUYẾT ANH" ,part: "ADS3"},	
+{ id: "BRYCENTV565", name: "ĐẶNG THỊ THANH HUYỀN" ,part: "ADS3"},	
+{ id: "BRYCENTV584", name: "MAI QUANG MINH" ,part: "SHM"},	
+{ id: "BRYCENTV590", name: "TRẦN THỊ THANH TRÚC" ,part: "ADS3"},	
+{ id: "BRYCENTV593", name: "HỒ THỊ CẨM NHUNG" ,part: "AD5"},	
+{ id: "BRYCENTV591", name: "CAO THỊ NHƯ LÝ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV592", name: "HUỲNH HOÀI THÙY DƯƠNG" ,part: "ADS3"},	
+{ id: "BRYCENTV554", name: "NGÔ THỊ MỸ LIÊN" ,part: "ADS3"},	
+{ id: "BRYCENTV603", name: "TRẦN THỊ PHƯƠNG HÒA" ,part: "ADS3"},	
+{ id: "BRYCENTV596", name: "LÊ THỊ KIM LIÊN" ,part: "SHM"},	
+{ id: "BRYCENTV601", name: "NGUYỄN THỊ MỸ PHÚ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV619", name: "NGÔ THỊ YẾN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV628", name: "NGUYỄN THỊ MAI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV629", name: "DƯƠNG THỊ TÚY HIỀN" ,part: "ADS3"},	
+{ id: "BRYCENTV630", name: "NGUYỄN THỊ HUYỀN TRÂM" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV642", name: "HUỲNH THỊ THẢO NHI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV650", name: "TRẦN KIM NGÂN HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2305", name: "PHẠM NGỌC ANH THƯ" ,part: "SHM"},	
+{ id: "BRYCENTV661", name: "VŨ THỊ QUỲNH TRANG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV645", name: "CAO THỊ PHƯƠNG THẢO" ,part: "AD5"},	
+{ id: "BRYCENTV667", name: "TRẦN THỊ ĐÀI TRANG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV688", name: "PHẠM THỊ BÍCH TRÂN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV689", name: "CAO VIẾT TUẤN" ,part: "ADS3"},	
+{ id: "BRYCENTV703", name: "LÊ THỊ AN THỦY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV704", name: "NGUYỄN THỊ KHÁNH MỸ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV706", name: "TRẦN THỊ HUỆ" ,part: "Nittetsu Labo"},	
+{ id: "BRYCENTV713", name: "LÊ THỊ HẰNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV717", name: "BÙI THỊ LỘC HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV718", name: "NGUYỄN THỊ KIỀU MY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV721", name: "TRẦN THỊ THU HUYỀN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV726", name: "HÀ NỮ NHƯ QUỲNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV728", name: "NGUYỄN THỊ DẬM" ,part: "ADS3"},	
+{ id: "BRYCENTV730", name: "CAO THỊ NHƯ KIỀU" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV737", name: "TRƯƠNG QUỲNH NHI" ,part: "ADS3"},	
+{ id: "BRYCENTV749", name: "TRẦN NGUYÊN BẢO CHÂU" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV754", name: "HUỲNH THỊ NHƯ Ý" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV538", name: "TÔN NỮ MINH TRANG" ,part: "ADS3"},	
+{ id: "BRYCENTV773", name: "LÊ MINH THỊ CẨM TÚ" ,part: "Eneos"},	
+{ id: "BRYCENTV783", name: "PHẠM THỊ HUYỀN TRANG" ,part: "SHM"},	
+{ id: "BRYCENTV793", name: "PHẠM THỊ KHÁNH CHI" ,part: "SNC"},	
+{ id: "BRYCENTV801", name: "LÊ THỊ HOÀI THƯ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV807", name: "LÊ THỊ LY SA" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV806", name: "TRẦN VĂN HIẾU" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV810", name: "HOÀNG THẾ THIỆN NGUYÊN" ,part: "ADS3"},	
+{ id: "BRYCENTV830", name: "LÊ THỊ KIM THÚY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV835", name: "HỒ THỊ NHƯ Ý" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV836", name: "TRƯƠNG THỊ THIÊN HƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV841", name: "TÔN VŨ THÙY AN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV844", name: "NGUYỄN QUỲNH ÂN" ,part: "ADS3"},	
+{ id: "BRYCENTV843", name: "TRẦN THỊ THANH HÒA" ,part: "ADS3"},	
+{ id: "BRYCENTV852", name: "NGUYỄN THỊ PHƯƠNG THẢO" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV860", name: "TRẦN THỊ PHƯƠNG ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV853", name: "TỐNG VĂN HIỆP" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV868", name: "NGUYỄN THỊ HỒNG ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV865", name: "HOÀNG NHƯ HOÀI NAM" ,part: "AD5"},	
+{ id: "BRYCENTV892", name: "LÊ THỊ THANH THÚY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV902", name: "ĐOÀN THỊ KIM OANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV907", name: "LÊ XUÂN THUẬN" ,part: "ADS3"},	
+{ id: "BRYCENTV930", name: "TÔ THỊ MỸ HIỀN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV931", name: "TRẦN LAM GIANG" ,part: "ADS3"},	
+{ id: "BRYCENTV950", name: "TỐNG CHÂU QUỲNH NHƯ" ,part: "SHM"},	
+{ id: "BRYCENTV969", name: "PHAN THỊ THU THỦY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV971", name: "TRẦN THỊ TÂM QUỲNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV972", name: "TRƯƠNG THỊ TÚ ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV978", name: "PHAN THỊ QUỲNH NHƯ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV987", name: "TRẦN THỊ BÍCH PHƯƠNG" ,part: "SHM"},	
+{ id: "BRYCENTV988", name: "NGUYỄN THỊ THU HIỀN" ,part: "SHM"},	
+{ id: "BRYCENTV989", name: "PHAN THỊ THU HIỀN" ,part: "Sony"},	
+{ id: "BRYCENTV2001", name: "LÊ THỊ QUỲNH NHƯ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2007", name: "NGUYỄN THỊ THANH TRÚC" ,part: "SHM"},	
+{ id: "BRYCENTV2013", name: "PHAN THỊ NGỌC ANH" ,part: "Sony"},	
+{ id: "BRYCENTV2043", name: "NGUYỄN KHẮC CƯỜNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2044", name: "TRẦN ĐÌNH LỰC" ,part: "SHM"},	
+{ id: "BRYCENTV2047", name: "NGUYỄN ĐĂNG THU HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2058", name: "LÊ THỊ TÂM NGỌC" ,part: "Nittetsu Labo"},	
+{ id: "BRYCENTV2063", name: "NGUYỄN TRẦN UYÊN PHƯƠNG" ,part: "SHM"},	
+{ id: "BRYCENTV2065", name: "NGUYỄN VIẾT THÀNH ĐẠT" ,part: "SHM"},	
+{ id: "BRYCENTV2068", name: "VÕ NGUYỄN HUYỀN TRANG" ,part: "SHM"},	
+{ id: "BRYCENTV2071", name: "NGUYỄN THỊ NGÂN" ,part: "Sony"},	
+{ id: "BRYCENTV2073", name: "BÙI THỊ NGỌC LINH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2079", name: "LÊ VIỆT ĐAN HÀ" ,part: "Sony"},	
+{ id: "BRYCENTV2081", name: "LÊ CHÍ NHẬT LUÂN" ,part: "Sony"},	
+{ id: "BRYCENTV2090", name: "TRƯƠNG MINH THÀNH" ,part: "SHM"},	
+{ id: "BRYCENTV2093", name: "NGUYỄN THỊ NHƯ Ý" ,part: "ADS3"},	
+{ id: "BRYCENTV2108", name: "PHẠM THỊ HẰNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2101", name: "HỒ THỊ ANH" ,part: "SHM"},	
+{ id: "BRYCENTV2114", name: "NGUYỄN NGỌC QUỲNH NHI" ,part: "SHM"},	
+{ id: "BRYCENTV2117", name: "TRƯƠNG THỊ HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2120", name: "NGUYỄN DUY NAM PHƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2125", name: "TÔN NỮ THÙY TRANG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2122", name: "NGUYỄN THỊ YẾN NHI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2133", name: "NGUYỄN THỊ NGỌC ÁNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2137", name: "LÊ HỒ HỒNG ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2150", name: "LÊ THÚY KHẢ DI " ,part: "ADS3"},	
+{ id: "BRYCENTV2153", name: "NGUYỄN VĂN DŨNG" ,part: "SHM"},	
+{ id: "BRYCENTV2154", name: "VÕ VĂN THƠ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2155", name: "TRẦN THỊ MAI LINH" ,part: "ADS3"},	
+{ id: "BRYCENTV2159", name: "PHẠM THỊ NGỌC QUỲNH" ,part: "ADS3"},	
+{ id: "BRYCENTV2160", name: "NGÔ VĂN PHƯỚC" ,part: "ADS3"},	
+{ id: "BRYCENTV2161", name: "PHẠM NGỌC BẢO TRÂN" ,part: "SHM"},	
+{ id: "BRYCENTV2174", name: "NGUYỄN THỊ NGỌC ÁNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2180", name: "TRẦN NGỌC ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2169", name: "NGUYỄN HOÀNG HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2170", name: "HUỲNH THỊ THU NGUYỆT" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2183", name: "LÊ THỊ HẰNG NGA" ,part: "Sony"},	
+{ id: "BRYCENTV2188", name: "NGUYỄN THỊ NHẬT MINH" ,part: "ADS3"},	
+{ id: "BRYCENTV2222", name: "LƯƠNG VĂN HOÀNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2209", name: "HOÀNG ANH DŨNG" ,part: "SHM"},	
+{ id: "BRYCENTV2210", name: "VÕ HOÀNG XUÂN THANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2211", name: "NGUYỄN TRẦN THỊ QUỲNH TRÂM" ,part: "SHM"},	
+{ id: "BRYCENTV2213", name: "LÊ THỊ KIM TIÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2215", name: "NGUYỄN THỊ TRÀ MY" ,part: "SHM"},	
+{ id: "BRYCENTV2219", name: "TRẦN THỊ NHƯ Ý" ,part: "SHM"},	
+{ id: "BRYCENTV2224", name: "NGUYỄN THANH NGÂN" ,part: "SHM"},	
+{ id: "BRYCENTV2227", name: "BÙI THỊ THÙY NHƯ" ,part: "SHM"},	
+{ id: "BRYCENTV2228", name: "NGUYỄN THỊ DÂU " ,part: "SHM"},	
+{ id: "BRYCENTV2231", name: "TRẦN THỊ MỸ LINH" ,part: "SHM"},	
+{ id: "BRYCENTV2246", name: "HOÀNG ĐÌNH HIẾN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2248", name: "HOÀNG ĐÌNH HỢP" ,part: "Sony"},	
+{ id: "BRYCENTV2249", name: "NGUYỄN THANH TÂM" ,part: "Sony"},	
+{ id: "BRYCENTV2250", name: "VĂN THỊ TIỂU DY " ,part: "SHM"},	
+{ id: "BRYCENTV2251", name: "NGUYỄN THỊ VÂN ANH " ,part: "SHM"},	
+{ id: "BRYCENTV2252", name: "NGUYỄN MAI MỸ HẬU" ,part: "ADS3"},	
+{ id: "BRYCENTV2263", name: "VÕ THỊ Á ANH" ,part: "ADS3"},	
+{ id: "BRYCENTV2269", name: "TRẦN ĐĂNG QUANG" ,part: "SHM"},	
+{ id: "BRYCENTV2275", name: "NGUYỄN THỊ MINH THẢO" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2281", name: "LÊ KIM QUỐC VIỆT" ,part: "SHM"},	
+{ id: "BRYCENTV2282", name: "NGUYỄN THỊ ANH THI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2284", name: "NGUYỄN THẾ THÀNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2289", name: "HOÀNG THỊ THẢO NGUYÊN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2291", name: "CAO PHƯỚC SƠN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2294", name: "TRẦN THỊ ANH ĐÀI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2295", name: "HỒ THỊ KIM TUYẾN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2296", name: "TẠ THỊ THANH VÂN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2308", name: "LÊ THỊ NHIỄM QUỲNH" ,part: "SHM"},	
+{ id: "BRYCENTV2309", name: "HOÀNG TỐ TRINH" ,part: "SHM"},	
+{ id: "BRYCENTV2310", name: "LÊ THỊ NGỌC HIẾU" ,part: "SHM"},	
+{ id: "BRYCENTV2313", name: "CÔNG HUYỀN TÔN NỮ KHÁNH TÂM" ,part: "SHM"},	
+{ id: "BRYCENTV2314", name: "VÕ THỊ THU THẢO" ,part: "SHM"},	
+{ id: "BRYCENTV2316", name: "NGUYỄN CAO ANH TUẤN" ,part: "SHM"},	
+{ id: "BRYCENTV2319", name: "TRẦN LÊ THANH PHÚC" ,part: "SHM"},	
+{ id: "BRYCENTV2320", name: "NGUYỄN THỊ TỐ TRINH" ,part: "SHM"},	
+{ id: "BRYCENTV2321", name: "HỒ THỊ THỦY TIÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2322", name: "NGUYỄN VĂN LONG" ,part: "AD5"},	
+{ id: "BRYCENTV2293", name: "NGUYỄN DUY ANH TUẤN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2324", name: "LÊ ANH QUỲNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2333", name: "PHẠM THỊ MY LY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2335", name: "PHAN HỮU THIỀN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2338", name: "NGUYỄN THỊ THẮM" ,part: "ADS3"},	
+{ id: "BRYCENTV2339", name: "TRƯƠNG BẢO NHI" ,part: "SHM"},	
+{ id: "BRYCENTV2340", name: "NGUYỄN PHÚC TÀI" ,part: "Sony"},	
+{ id: "BRYCENTV2341", name: "HUỲNH VĂN HIẾU" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2345", name: "NGUYỄN THỊ MỸ HẠNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2347", name: "ĐOÀN THÀNH ĐẠT" ,part: "SHM"},	
+{ id: "BRYCENTV2348", name: "TRẦN THỊ KIM PHỤNG" ,part: "SHM"},	
+{ id: "BRYCENTV2349", name: "HỒ QUANG ĐỨC" ,part: "SHM"},	
+{ id: "BRYCENTV2350", name: "TRƯƠNG NGỌC QUÊ" ,part: "SHM"},	
+{ id: "BRYCENTV2354", name: "PHÙNG THỊ NGỌC BÍCH" ,part: "SHM"},	
+{ id: "BRYCENTV2358", name: "NGUYỄN THỊ VÂN KHÁNH" ,part: "Eneos"},	
+{ id: "BRYCENTV2364", name: "LÊ THỊ NI NA" ,part: "ADS3"},	
+{ id: "BRYCENTV2367", name: "HỒ TẤN TÍN" ,part: "SHM"},	
+{ id: "BRYCENTV2371", name: "NGUYỄN DUY QUÂN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2372", name: "HỒ QUỐC HUY" ,part: "SHM"},	
+{ id: "BRYCENTV2378", name: "TRẦN VŨ KIỀU MY" ,part: "ADS3"},	
+{ id: "BRYCENTV2379", name: "HOÀNG THỊ THUỲ TRANG" ,part: "SHM"},	
+{ id: "BRYCENTV2390", name: "TRƯƠNG NGỌC KHÁNH NHI" ,part: "SHM"},	
+{ id: "BRYCENTV2391", name: "LÊ THỊ HÒA" ,part: "SHM"},	
+{ id: "BRYCENTV2393", name: "LÊ THỊ HÀ" ,part: "SHM"},	
+{ id: "BRYCENTV2381", name: "LÊ MỸ" ,part: "Sony"},	
+{ id: "BRYCENTV2383", name: "TRẦN ĐỨC HIỀN" ,part: "SHM"},	
+{ id: "BRYCENTV2385", name: "TRẦN VĂN MINH" ,part: "SHM"},	
+{ id: "BRYCENTV2387", name: "DƯƠNG ĐĂNG KHOA" ,part: "SHM"},	
+{ id: "BRYCENTV2388", name: "LÊ HOÀNG ANH THƯ" ,part: "SHM"},	
+{ id: "BRYCENTV2389", name: "NGUYỄN THỊ YẾN" ,part: "SHM"},	
+{ id: "BRYCENTV2380", name: "LÊ THỊ BÍCH TIÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2397", name: "DƯƠNG HOÀNG BẢO NGÂN" ,part: "SHM"},	
+{ id: "BRYCENTV2398", name: "DƯƠNG HIẾU" ,part: "SHM"},	
+{ id: "BRYCENTV2399", name: "LÊ QUỐC CƯỜNG" ,part: "SHM"},	
+{ id: "BRYCENTV2400", name: "TRẦN THỊ XUÂN LAN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2402", name: "PHẠM THỊ HỒNG NHUNG" ,part: "ADS3"},	
+{ id: "BRYCENTV2415", name: "TRẦN BẢO NGUYÊN" ,part: "Sony"},	
+{ id: "BRYCENTV2419", name: "PHẠM NHẬT QUYỀN" ,part: "SHM"},	
+{ id: "BRYCENTV2414", name: "TRẦN THỊ LY" ,part: "SHM"},	
+{ id: "BRYCENTV2422", name: "TÔN THẤT BẢO TOÀN" ,part: "SHM"},	
+{ id: "BRYCENTV2425", name: "LÊ THỊ CẨM LY" ,part: "SHM"},	
+{ id: "BRYCENTV2426", name: "ĐẶNG QUỐC ĐẠT" ,part: "SHM"},	
+{ id: "BRYCENTV2427", name: "LA YÊN THẾ" ,part: "Sony"},	
+{ id: "BRYCENTV2428", name: "PHÙNG HỮU ĐỨC" ,part: "Sony"},	
+{ id: "BRYCENTV2429", name: "NGUYỄN TẤT QUYẾT" ,part: "SHM"},	
+{ id: "BRYCENTV2431", name: "HOÀNG THỊ HÀ TUYÊN" ,part: "Sony"},	
+{ id: "BRYCENTV2432", name: "NGUYỄN QUỐC BẢO" ,part: "SHM"},	
+{ id: "BRYCENTV2435", name: "HOÀNG TRỌNG NHẬT" ,part: "SHM"},	
+{ id: "BRYCENTV2436", name: "NGUYỄN THỊ TRÂM ANH" ,part: "SHM"},	
+{ id: "BRYCENTV2440", name: "TRẦN THỊ ÁNH" ,part: "SHM"},	
+{ id: "BRYCENTV2441", name: "NGUYỄN THỊ THÙY DƯƠNG" ,part: "SHM"},	
+{ id: "BRYCENTV2442", name: "LÊ QUANG TRƯỜNG" ,part: "SHM"},	
+{ id: "BRYCENTV2444", name: "ĐẶNG UYÊN PHƯƠNG" ,part: "SHM"},	
+{ id: "BRYCENTV2446", name: "ĐẶNG PHƯỚC QUÝ" ,part: "Sony"},	
+{ id: "BRYCENTV2447", name: "TRẦN THỊ DIỆU HUYỀN" ,part: "SHM"},	
+{ id: "BRYCENTV2448", name: "TRƯƠNG THỊ NGỌC ANH" ,part: "SHM"},	
+{ id: "BRYCENTV2449", name: "NGUYỄN DƯƠNG NGỌC THIỆN" ,part: "SHM"},	
+{ id: "BRYCENTV2452", name: "NGUYỄN THỊ TIÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2454", name: "NGUYỄN THỊ MỸ DUYÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2455", name: "NGUYỄN THỊ THẢO NHI" ,part: "ADS3"},	
+{ id: "BRYCENTV2462", name: "NGUYỄN THỊ TRÀ MY" ,part: "SHM"},	
+{ id: "BRYCENTV2466", name: "TRẦN NGHĨA THÀNH" ,part: "SHM"},	
+{ id: "BRYCENTV2470", name: "BÁ THỊ THANH TÚ" ,part: "SHM"},	
+{ id: "BRYCENTV2472", name: "PHAN ĐÌNH KHANG" ,part: "SHM"},	
+{ id: "BRYCENTV2473", name: "HOÀNG CÔNG AN" ,part: "SHM"},	
+{ id: "BRYCENTV2475", name: "VÕ THỊ LAN" ,part: "Sony"},	
+{ id: "BRYCENTV2477", name: "HỒ THỊ NGỌC HUYỀN" ,part: "SHM"},	
+{ id: "BRYCENTV2478", name: "PHẠM MINH ĐỨC" ,part: "SHM"},	
+{ id: "BRYCENTV2482", name: "NGUYỄN THỊ NHƯ QUỲNH" ,part: "SHM"},	
+{ id: "BRYCENTV2483", name: "NGUYỄN VÕ KIM ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2458", name: "HỒ NGỌC MỸ YẾN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2484", name: "ĐỒNG SĨ PHÚC" ,part: "SHM"},	
+{ id: "BRYCENTV2493", name: "LÊ TRƯỜNG TIẾN" ,part: "SHM"},	
+{ id: "BRYCENTV2499", name: "LÊ THỊ KIỀU TRANG" ,part: "SHM"},	
+{ id: "BRYCENTV2424", name: "NGUYỄN THỊ THUỲ LINH" ,part: "SHM"},	
+{ id: "BRYCENTV2474", name: "NGUYỄN THỊ THÙY TRANG" ,part: "SHM"},	
+{ id: "BRYCENTV2487", name: "NGUYỄN HÙNG" ,part: "SHM"},	
+{ id: "BRYCENTV2491", name: "VÕ DUYỆT" ,part: "SHM"},	
+{ id: "BRYCENTV2519", name: "LÊ THỊ NGỌC TRÂM" ,part: "ADS3"},	
+{ id: "BRYCENTV2522", name: "NGUYỄN THỊ DUYÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2525", name: "ĐẶNG HOÀNG DUY" ,part: "SHM"},	
+{ id: "BRYCENTV2527", name: "MAI THỊ PHÚC TRÂM" ,part: "SHM"},	
+{ id: "BRYCENTV2528", name: "LÊ TUẤN QUỲNH" ,part: "SHM"},	
+{ id: "BRYCENTV2529", name: "NGUYỄN THỊ TRÚC PHƯƠNG" ,part: "SHM"},	
+{ id: "BRYCENTV2532", name: "ĐỖ THANH NHI" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2533", name: "ĐOÀN THỊ KIM ANH" ,part: "SHM"},	
+{ id: "BRYCENTV2538", name: "HOÀNG NGỌC QUỐC DŨNG" ,part: "SHM"},	
+{ id: "BRYCENTV2539", name: "HUỲNH TRƯƠNG KHÁNH LINH" ,part: "Sony"},	
+{ id: "BRYCENTV2540", name: "LÊ NGUYỄN THẢO TÂM" ,part: "SHM"},	
+{ id: "BRYCENTV2550", name: "TRƯƠNG VĂN NHẬT" ,part: "SHM"},	
+{ id: "BRYCENTV2563", name: "ĐẶNG HOÀNG BẢO NGUYÊN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2559", name: "TRẦN THỊ BÌNH PHƯƠNG" ,part: "Sony"},	
+{ id: "BRYCENTV2565", name: "PHAN DƯƠNG THẠCH THẢO" ,part: "SHM"},	
+{ id: "BRYCENTV2566", name: "TRƯƠNG VĂN VÊ" ,part: "SHM"},	
+{ id: "BRYCENTV2571", name: "NGUYỄN TRẦN PHƯƠNG TRÂN" ,part: "SHM"},	
+{ id: "BRYCENTV2572", name: "HÀ THỊ MỸ TRINH" ,part: "SHM"},	
+{ id: "BRYCENTV2574", name: "HOÀNG NGUYỄN THANH THUỲ" ,part: "SHM"},	
+{ id: "BRYCENTV2575", name: "LÊ THỊ NGỌC HÀ" ,part: "SHM"},	
+{ id: "BRYCENTV2578", name: "HỒ HỮU TẤN ĐẠT" ,part: "SHM"},	
+{ id: "BRYCENTV2579", name: "LÊ ĐẮC MỘNG LINH" ,part: "SHM"},	
+{ id: "BRYCENTV2581", name: "TRƯƠNG NGỌC KHÁNH LINH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2585", name: "LÊ NGỌC DŨNG" ,part: "AD5"},	
+{ id: "BRYCENTV2588", name: "HỒ ĐỨC HẬU" ,part: "SHM"},	
+{ id: "BRYCENTV2591", name: "NGUYỄN QUỐC HUY" ,part: "SHM"},	
+{ id: "BRYCENTV2589", name: "NGUYỄN THỊ NHƯ Ý" ,part: "Sony"},	
+{ id: "BRYCENTV2590", name: "NGUYỄN THỊ THÚY QUỲNH" ,part: "Sony"},	
+{ id: "BRYCENTV2592", name: "NGUYỄN QUỐC TOẢN" ,part: "SHM"},	
+{ id: "BRYCENTV2593", name: "NGUYỄN TẤN BẢO CHÂU" ,part: "Sony"},	
+{ id: "BRYCENTV2594", name: "NGUYỄN THỊ NGỌC HUYỀN" ,part: "Sony"},	
+{ id: "BRYCENTV2598", name: "NGUYỄN THANH BẢO" ,part: "Sony"},	
+{ id: "BRYCENTV2614", name: "NGUYỄN THỊ THANH THẢO" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2612", name: "VÕ THỊ DIỆU HÀ" ,part: "SHM"},	
+{ id: "BRYCENTV2601", name: "TRẦN NGUYỄN NGỌC NGÂN" ,part: "Sony"},	
+{ id: "BRYCENTV2603", name: "TRẦN THỊ NHƯ THẢO" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2605", name: "NGUYỄN ĐỨC MINH" ,part: "Sony"},	
+{ id: "BRYCENTV2606", name: "VÕ QUỐC TRUNG" ,part: "Sony"},	
+{ id: "BRYCENTV2608", name: "ĐÀO TRẦN THÙY MY" ,part: "SHM"},	
+{ id: "BRYCENTV2609", name: "HỒ THỊ THÙY TRÂM" ,part: "Sony"},	
+{ id: "BRYCENTV2610", name: "ĐẶNG THỊ THU THUỶ" ,part: "Sony"},	
+{ id: "BRYCENTV2615", name: "ĐỖ LÊ HẢI THANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2625", name: "PHẠM THỊ THUỶ NGÂN " ,part: "Nittetsu Labo"},	
+{ id: "BRYCENTV2628", name: "LÊ THỊ HIẾU THẢO" ,part: "Eneos"},	
+{ id: "BRYCENTV2633", name: "NGUYỄN THỊ HỒNG THỦY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2634", name: "TRẦN VĂN LƯỢNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2635", name: "TRẦN THỊ KIM LỘC" ,part: "Sony"},	
+{ id: "BRYCENTV2637", name: "PHAN THỊ NHƯ Ý" ,part: "Sony"},	
+{ id: "BRYCENTV2638", name: "TRẦN THỊ DIỄM QUỲNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2639", name: "TRẦN HỮU NHẬT QUANG" ,part: "GeoTechnologies_VN"},	
+{ id: "BRYCENTV2642", name: "LÊ THỊ HUYỀN TRÂM" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2643", name: "NGUYỄN THỊ DIỆP" ,part: "ADS3"},	
+{ id: "BRYCENTV2645", name: "TRƯƠNG ĐỖ NGÂN HÀ" ,part: "Sony"},	
+{ id: "BRYCENTV2647", name: "HỒ THỊ THÀNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2648", name: "TRẦN THỊ THANH TIÊN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2649", name: "TRẦN QÚI VÂN NGUYÊN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2651", name: "NGUYỄN THỊ THU THẢO" ,part: "Sony"},	
+{ id: "BRYCENTV2653", name: "LÊ NGỌC PHƯƠNG ANH" ,part: "Sony"},	
+{ id: "BRYCENTV2655", name: "HOÀNG THỊ KIỀU OANH" ,part: "SHM"},	
+{ id: "BRYCENTV2658", name: "PHAN NGỌC TÂN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2659", name: "NGUYỄN THỊ THÚY HẰNG" ,part: "Sony"},	
+{ id: "BRYCENTV2662", name: "HỒ THỊ ANH THƯ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2664", name: "ĐẶNG TRẦN THỊ HỒNG THOA" ,part: "Sony"},	
+{ id: "BRYCENTV2665", name: "BÙI ĐOÀN QUANG HUY" ,part: "Sony"},	
+{ id: "BRYCENTV2669", name: "TRẦN BÁ VIỆT HOÀNG" ,part: "GeoTechnologies_VN"},	
+{ id: "BRYCENTV2670", name: "TRẦN PHƯỚC QUỐC THẮNG" ,part: "Sony"},	
+{ id: "BRYCENTV2671", name: "TRẦN THANH MINH TUYỀN" ,part: "Sony"},	
+{ id: "BRYCENTV2676", name: "NGUYỄN THỊ THU HIỀN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2678", name: "NGUYỄN THỊ NHẬT HẠ" ,part: "Sony"},	
+{ id: "BRYCENTV2679", name: "TRẦN THỊ TUYẾN" ,part: "Sony"},	
+{ id: "BRYCENTV2680", name: "PHAN THỊ THANH THẢO" ,part: "Sony"},	
+{ id: "BRYCENTV2683", name: "NGUYỄN THIỆN THUẦN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2684", name: "TRẦN THỊ HUỆ" ,part: "Sony"},	
+{ id: "BRYCENTV2686", name: "HUYỀN TÔN NỮ THANH PHƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2687", name: "TÔN NỮ QUỲNH PHÚC" ,part: "SHM"},	
+{ id: "BRYCENTV2688", name: "PHAN NGUYỄN THANH NHÀN" ,part: "GeoTechnologies_VN"},	
+{ id: "BRYCENTV2690", name: "NGUYỄN THỊ THỦY TIÊN" ,part: "Sony"},	
+{ id: "BRYCENTV2691", name: "NGUYỄN TẤN NHẬT" ,part: "SHM"},	
+{ id: "BRYCENTV2694", name: "HUỲNH THỊ PHƯƠNG UYÊN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2695", name: "TRƯƠNG THỊ HOÀI TRANG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2700", name: "PHAN NGỌC THUỲ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2701", name: "VÕ THỊ THÚY NGỌC" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2704", name: "PHAN THỊ MINH TRANG" ,part: "Sony"},	
+{ id: "BRYCENTV2707", name: "NGUYỄN THỊ HỒNG NHUNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2708", name: "TRẦN ĐÌNH BẢO CHƯƠNG" ,part: "Sony"},	
+{ id: "BRYCENTV2709", name: "NGUYỄN KHOA ÁI VY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2710", name: "NGUYỄN XUÂN NGHĨA" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2711", name: "TRẦN HỮU TƯỜNG VY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2713", name: "BÙI HỮU HOÀNG VŨ" ,part: "Sony"},	
+{ id: "BRYCENTV2715", name: "TRỊNH NGỌC QUANG" ,part: "Sony"},	
+{ id: "BRYCENTV2717", name: "PHAN THỊ THUẬN" ,part: "Sony"},	
+{ id: "BRYCENTV2718", name: "NGUYỄN HỮU THẮNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2720", name: "HỒ THU HÀ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2723", name: "PHẠM THỊ ÁI PHIÊN" ,part: "Sony"},	
+{ id: "BRYCENTV2728", name: "TRẦN THỊ NHƯ HIỀN" ,part: "Sony"},	
+{ id: "BRYCENTV2732", name: "NGUYỄN THỊ MỸ HẠNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2733", name: "LÊ THỊ THUỲ NHUNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2734", name: "BÙI THỊ THÚY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2737", name: "BÙI PHI HÙNG" ,part: "Sony"},	
+{ id: "BRYCENTV2741", name: "LÊ CÔNG BÌNH" ,part: "Sony"},	
+{ id: "BRYCENTV2744", name: "NGUYỄN ĐÌNH TOÀN THỊNH" ,part: "Sony"},	
+{ id: "BRYCENTV2747", name: "TRẦN THỊ THỦY" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2748", name: "LÊ THỊ KHÁNH LINH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2749", name: "TRẦN ĐOÀN HOÀI NAM" ,part: "Sony"},	
+{ id: "BRYCENTV2750", name: "NGUYỄN HỮU MINH THƯ" ,part: "Sony"},	
+{ id: "BRYCENTV2751", name: "ĐẶNG VĂN PHƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2752", name: "NGUYỄN ANH TUẤN" ,part: "Sony"},	
+{ id: "BRYCENTV2756", name: "ĐỖ THỊ NGỌC TỨ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2757", name: "NGUYỄN VĂN TIẾN ĐẠT" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2758", name: "PHẠM THỊ HOÀI NHUNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2759", name: "HỒ DƯƠNG MINH ĐỨC" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2760", name: "NGUYỄN KHÁNH LINH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2761", name: "NGUYỄN ĐÌNH SỸ" ,part: "SHM"},	
+{ id: "BRYCENTV2762", name: "LƯU THỊ BẢO ÁNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2769", name: "TRẦN VĨNH KHA" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2771", name: "LÊ VIẾT MINH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2778", name: "NGUYỄN THỊ DIỆU HƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2766", name: "HỒ THỊ DIỄM TRINH" ,part: "Sony"},	
+{ id: "BRYCENTV2784", name: "NGUYỄN HUỲNH THÚY NGÂN" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2786", name: "TÔN NỮ MỸ HẠNH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2787", name: "HỒ THỊ THU HƯƠNG" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2788", name: "TRẦN HUYỀN TRÂM ANH" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2789", name: "VÕ THỊ NHƯ NGỌC" ,part: "Sony"},	
+{ id: "BRYCENTV2790", name: "TRẦN THỊ PHƯƠNG NHUNG" ,part: "SHM"},	
+{ id: "BRYCENTV2792", name: "ĐỖ THỊ DIỆU ÁI " ,part: "Sony"},	
+{ id: "BRYCENTV2793", name: "LÊ THỊ BẢO TRÂM" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2794", name: "HOÀNG TRỌNG QUANG VŨ" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2797", name: "HỒ PHƯỚC ĐẠT" ,part: "SEMA_14th"},	
+{ id: "BRYCENTV2804", name: "NGUYỄN THỊ MỸ NGỌC" ,part: "SHM"},	
+{ id: "BRYCENTV2805", name: "TRẦN NGUYỄN NGỌC QUỲNH" ,part: "SHM"},	
+{ id: "BRYCENTV2806", name: "NGÔ THỊ QUÝ" ,part: "SHM"},	
+{ id: "BRYCENTV2807", name: "VÕ VĂN TRƯỜNG" ,part: "SHM"},	
+{ id: "BRYCENTV2808", name: "NGUYỄN THÀNH HƯNG" ,part: "SHM"},	
+{ id: "BRYCENTV2810", name: "LÊ THỊ HỒNG MINH" ,part: "SHM"},	
+{ id: "BRYCENTV2811", name: "NGÔ KIM NGUYÊN" ,part: "SHM"},	
+{ id: "BRYCENTV2813", name: "NGUYỄN KIỀU MY" ,part: "SHM"},	
+{ id: "BRYCENTV2814", name: "HỒ HỮU KỲ" ,part: "SHM"},	
+{ id: "BRYCENTV2815", name: "ĐẶNG MINH TUẤN" ,part: "SHM"},	
+{ id: "BRYCENTV2816", name: "HOÀNG THỊ THÙY NGA" ,part: "SHM"},	
+{ id: "BRYCENTV2817", name: "VÕ THÁI" ,part: "SHM"},	
+{ id: "BRYCENTV2818", name: "LÊ THỊ TƯỜNG VI" ,part: "Sony"},	
+{ id: "BRYCENTV2820", name: "NGUYỄN THANH HẰNG" ,part: "SHM"},	
+{ id: "BRYCENTV2821", name: "CAO MINH PHƯỚC" ,part: "GeoTechnologies_VN"},	
+{ id: "GUEST20001", name: "NGUYỄN KHẮC TOÀN " ,part: "Khách mời"},	
+{ id: "GUEST20002", name: "ĐẠI DIỆN" ,part: "Khách mời"},	
+{ id: "GUEST20003", name: "TRẦN HÙNG NAM" ,part: "Khách mời"},	
+{ id: "GUEST20004", name: "NGUYỄN ĐÌNH BÁCH" ,part: "Khách mời"},	
+{ id: "GUEST20005", name: "TRƯƠNG ĐÌNH HẠNH" ,part: "Khách mời"},	
+{ id: "GUEST20006", name: "NGUYỄN KIM DŨNG" ,part: "Khách mời"},	
+{ id: "GUEST20007", name: "HOÀNG BẢO HÙNG" ,part: "Khách mời"},	
+{ id: "GUEST20008", name: "A. BẢO MINH" ,part: "Khách mời"},	
+{ id: "GUEST20009", name: "NGUYỄN ÍCH HUẤN" ,part: "Khách mời"},	
+{ id: "GUEST20010", name: "NGUYỄN NHIÊN" ,part: "Khách mời"},	
+{ id: "GUEST20011", name: "TRƯƠNG PHƯỚC TUẤN" ,part: "Khách mời"},	
+{ id: "GUEST20012", name: "LÊ VĂN HIỆP" ,part: "Khách mời"},	
+{ id: "GUEST20013", name: "NGUYỄN VĂN PHÚC" ,part: "Khách mời"},	
+{ id: "GUEST20014", name: "ĐẠI DIỆN" ,part: "Khách mời"},	
+{ id: "GUEST20015", name: "NGUYỄN XUÂN SƠN" ,part: "Khách mời"},	
+{ id: "GUEST20016", name: "NGUYỄN SINH VIỆN" ,part: "Khách mời"},	
+{ id: "GUEST20017", name: "LÊ VĨNH CHIẾN" ,part: "Khách mời"},	
+{ id: "GUEST20018", name: "VÕ THANH TÙNG" ,part: "Khách mời"},	
+{ id: "GUEST20019", name: "HOÀNG VĂN HIỂN" ,part: "Khách mời"},	
+{ id: "GUEST20020", name: "TRẦN NGỌC TUYỀN" ,part: "Khách mời"},	
+{ id: "GUEST20021", name: "BÙI QUANG VŨ" ,part: "Khách mời"},	
+{ id: "GUEST20022", name: "TRẦN THANH LƯƠNG" ,part: "Khách mời"},	
+{ id: "GUEST20023", name: "NGUYỄN HOÀNG HÀ" ,part: "Khách mời"},	
+{ id: "GUEST20024", name: "HOÀNG QUANG" ,part: "Khách mời"},	
+{ id: "GUEST20025", name: "TRẦN NGUYÊN PHONG" ,part: "Khách mời"},	
+{ id: "GUEST20026", name: "NGUYỄN VĂN ÂN" ,part: "Khách mời"},	
+{ id: "GUEST20027", name: "LÊ TRẦN UYÊN TÚ" ,part: "Khách mời"},	
+{ id: "GUEST20028", name: "NGUYỄN ĐÌNH HOA CƯƠNG" ,part: "Khách mời"},	
+{ id: "GUEST20029", name: "LÊ ANH TUẤN" ,part: "Khách mời"},	
+{ id: "GUEST20030", name: "HOÀNG TRỌNG HÙNG" ,part: "Khách mời"},	
+{ id: "GUEST20031", name: "NGUYỄN THỊ HƯƠNG TRÀ" ,part: "Khách mời"},	
+{ id: "GUEST20032", name: "THÁI HOÀNG VIỆT" ,part: "Khách mời"},	
+{ id: "GUEST20033", name: "CÔ PHỤNG" ,part: "Khách mời"},	
+{ id: "GUEST20034", name: "CÔ VÂN" ,part: "Khách mời"},	
+{ id: "GUEST20035", name: "LÊ BÌNH" ,part: "Khách mời"},	
+{ id: "GUEST20036", name: "ĐOÀN THANH LONG" ,part: "Khách mời"},	
+{ id: "BRYCENVN002", name: "LÊ HỒNG SƠN" ,part: "役員"},	
+{ id: "BRYCENVN004", name: "NGUYỄN NGỌC THI" ,part: "BLJ"},	
+{ id: "BRYCENVN005", name: "TÔN NỮ THANH HIỀN" ,part: "DTP"},	
+{ id: "BRYCENVN011", name: "HOÀNG THỊ HƯƠNG THOA" ,part: "BAO"},	
+{ id: "BRYCENVN013", name: "NGUYỄN TRỌNG HÒA" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN015", name: "NGUYỄN HẢI VŨ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN016", name: "NGUYỄN ĐĂNG THÀNH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN018", name: "NGUYỄN THỊ TUỆ MINH" ,part: "BPO"},	
+{ id: "BRYCENVN019", name: "QUÁCH ĐỨC VINH" ,part: "DTP"},	
+{ id: "BRYCENVN020", name: "NGUYỄN THỊ HOÀNG ANH" ,part: "BLJ"},	
+{ id: "BRYCENVN022", name: "HỒ VĂN MINH HÂN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN023", name: "LƯƠNG VĂN HOÀNG VŨ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN024", name: "TRẦN HỒNG THIÊN THƯ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN025", name: "TRẦN HỮU TRUNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN030", name: "TRẦN ĐÌNH TÚ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN036", name: "TRẦN DỤNG CƯỜNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN044", name: "NGUYỄN QUỐC TƯỜNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN045", name: "HOÀNG THỊ NGỌC CHÂU" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN048", name: "NGUYỄN VĂN KHOA" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN061", name: "NGUYỄN THỊ DIỆU HIỀN" ,part: "BPO"},	
+{ id: "BRYCENVN062", name: "VÕ ĐỨC LAN HƯƠNG" ,part: "BPO"},	
+{ id: "BRYCENVN063", name: "TRẦN THỊ TỐ ANH" ,part: "BPO"},	
+{ id: "BRYCENVN064", name: "HUỲNH KIM NGUYỆN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN066", name: "HÀ THỊ BẢY" ,part: "BAO"},	
+{ id: "BRYCENVN068", name: "NGUYỄN QUỐC THỊNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN070", name: "LÝ THÀNH NHÂN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN072", name: "PHẠM THỊ ÁNH VI" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN073", name: "HỒ ĐÌNH QUỐC HIỆP" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN079", name: "LÊ THỊ LÃM THÚY" ,part: "BAO"},	
+{ id: "BRYCENVN082", name: "DƯƠNG QUANG HIỂN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN097", name: "BÙI THỊ THÙY NHI" ,part: "BLJ"},	
+{ id: "BRYCENVN100", name: "PHẠM THỊ NGỌC HÀ" ,part: "BPO"},	
+{ id: "BRYCENVN101", name: "LÊ THỊ NGỌC" ,part: "GA"},	
+{ id: "BRYCENVN107", name: "HOÀNG ĐÌNH LỢI" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN352", name: "NGUYỄN ĐỨC HUY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN113", name: "HỒ DUY QUANG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN123", name: "HUỲNH KIM TRỌNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN125", name: "ĐỒNG SĨ KHÁNH HÒA" ,part: "BAO"},	
+{ id: "BRYCENVN126", name: "PHAN THỊ TÂN MÙI" ,part: "BAO"},	
+{ id: "BRYCENVN128", name: "LÊ VĂN LONG" ,part: "TDS"},	
+{ id: "BRYCENVN129", name: "HOÀNG NGUYÊN ĐAN PHƯƠNG" ,part: "BPO"},	
+{ id: "BRYCENVN132", name: "HOÀNG THÂN NGUYÊN LỘC" ,part: "BPO"},	
+{ id: "BRYCENVN140", name: "NGUYỄN ĐỨC NHẬT BẢO" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN142", name: "HÀ THANH TÀI" ,part: "BPO"},	
+{ id: "BRYCENVN145", name: "NGUYỄN PHƯỚC CẢNH ĐỨC" ,part: "BLJ"},	
+{ id: "BRYCENVN148", name: "HOÀNG THỊ NHA TRANG" ,part: "BPO"},	
+{ id: "BRYCENVN149", name: "TRẦN MINH DŨNG" ,part: "BPO"},	
+{ id: "BRYCENVN288", name: "VĨNH DUY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN155", name: "LƯƠNG THỊ NGỌC ANH" ,part: "BPO"},	
+{ id: "BRYCENVN158", name: "LÊ HỮU KHẢI MINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN161", name: "CAO THỊ THÚY VÂN" ,part: "BPO"},	
+{ id: "BRYCENVN162", name: "NGUYỄN THỊ HOÀNG ANH" ,part: "BPO"},	
+{ id: "BRYCENVN163", name: "TRƯƠNG THỊ NHẠNG" ,part: "BPO"},	
+{ id: "BRYCENVN165", name: "NGUYỄN HÒA THUẬN" ,part: "BPO"},	
+{ id: "BRYCENVN167", name: "LÊ THỊ HUÊ" ,part: "GA"},	
+{ id: "BRYCENVN170", name: "NGUYỄN THANH HẢO" ,part: "GA"},	
+{ id: "BRYCENVN173", name: "LÊ VĂN CƯƠNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN191", name: "VĂN THỊ ĐOAN PHƯƠNG" ,part: "BPO"},	
+{ id: "BRYCENVN194", name: "PHẠM HỮU KHÁNH TOÀN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN197", name: "PHAN ĐỨC HUYNH" ,part: "TDS"},	
+{ id: "BRYCENVN199", name: "CHÂU THỊ HÀN NI" ,part: "GA"},	
+{ id: "BRYCENVN201", name: "NGUYỄN THỊ QUỲNH NHƯ" ,part: "BPO"},	
+{ id: "BRYCENVN202", name: "PHẠM THỊ CẨM HÀ" ,part: "BPO"},	
+{ id: "BRYCENVN204", name: "VÕ THỊ DIỆU THỦY" ,part: "BPO"},	
+{ id: "BRYCENVN205", name: "NGÔ NGUYỄN THU THẢO" ,part: "BPO"},	
+{ id: "BRYCENVN245", name: "NGUYỄN KHÁNH NHẬT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN207", name: "NGUYỄN ĐỖ MINH MẪN" ,part: "BPO"},	
+{ id: "BRYCENVN213", name: "NGUYỄN VĂN QUỐC CƯỜNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN280", name: "NGUYỄN QUANG HIẾU" ,part: "TDS"},	
+{ id: "BRYCENVN215", name: "NGUYỄN QUANG DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN220", name: "NGUYỄN KHOA ANH TUẤN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN221", name: "ĐÀO QUANG HÀNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN222", name: "NGUYỄN HỮU THIỆN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN224", name: "TRẦN ANH DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN223", name: "NGUYỄN THỊ NHÃ PHƯƠNG" ,part: "BAO"},	
+{ id: "BRYCENVN229", name: "NGUYỄN XUÂN PHÚ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN232", name: "NGUYỄN ANH Ý" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN233", name: "NGUYỄN BÁ NAM KHÁNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN235", name: "NGUYỄN ĐÔN CHIẾN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN236", name: "NGUYỄN HUY HOÀNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN238", name: "LÊ PHƯỚC BÌNH" ,part: "TDS"},	
+{ id: "BRYCENVN240", name: "VÕ THỊ DIỆU THẢO" ,part: "BPO"},	
+{ id: "BRYCENVN241", name: "LÊ THỊ NGỌC" ,part: "BPO"},	
+{ id: "BRYCENVN247", name: "NGUYỄN LƯƠNG THẮNG" ,part: "BPO"},	
+{ id: "BRYCENVN253", name: "PHẠM TIẾN HUY" ,part: "BPO"},	
+{ id: "BRYCENVN255", name: "TRƯƠNG VĂN ÁNH" ,part: "BPO"},	
+{ id: "BRYCENVN258", name: "ĐOÀN KHOA NGỌC NHẬT" ,part: "GA"},	
+{ id: "BRYCENVN260", name: "TRẦN ĐĂNG HÒA" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN261", name: "NGUYỄN TRUNG THÀNH" ,part: "TDS"},	
+{ id: "BRYCENVN268", name: "NGUYỄN ĐÌNH ĐẠT" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN275", name: "LÊ QUANG GIÀU" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN276", name: "LÊ MINH TUẤN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN761", name: "HỒ TRỌNG TÍN" ,part: "BPO"},	
+{ id: "BRYCENVN297", name: "LÊ BÁ MÙI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN069", name: "NGÔ NGUYỄN HOÀNG TIẾN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN264", name: "ĐOÀN THỊ THANH ANH" ,part: "GA"},	
+{ id: "BRYCENVN324", name: "MAI VĂN ĐẠT" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN325", name: "NGUYỄN THỊ HÀ XUYÊN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN332", name: "NGUYỄN CÔNG NGHĨ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN335", name: "HUỲNH VĂN LƯƠNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN336", name: "LÂM QUỐC DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN337", name: "TRỊNH QUANG NHẬT" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN341", name: "NGUYỄN VĂN MINH TRÍ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN342", name: "NGUYỄN THÀNH LONG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN343", name: "VÕ ĐÌNH PHI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN345", name: "PHẠM MINH HIẾU" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN346", name: "PHAN THIÊN TÙNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN348", name: "VÕ MINH NHẬT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN349", name: "ĐOÀN KHOA NGỌC PHƯỚC" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN353", name: "VÕ THỊ HỒNG THỦY" ,part: "BAO"},	
+{ id: "BRYCENVN357", name: "PHẠM NGỌC VŨ ĐÔNG" ,part: "GA"},	
+{ id: "BRYCENVN361", name: "NGUYỄN THANH BẰNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN367", name: "CUNG VĂN DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN368", name: "PHẠM VĂN NAM" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN369", name: "NGUYỄN ĐĂNG CHÍNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN370", name: "VÕ THỊ MINH PHÚ" ,part: "GA"},	
+{ id: "BRYCENVN373", name: "ĐẶNG NGỌC QUÝ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN374", name: "NGUYỄN THỊ MỸ KIỀU" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN375", name: "CHẾ THANH MINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN377", name: "TRẦN XUÂN THÀNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN379", name: "NGUYỄN VĂN BỬU" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN380", name: "NGUYỄN HỮU TUẤN ANH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN381", name: "DƯƠNG ANH SƠN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN383", name: "LÊ ANH VŨ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN384", name: "TRẦN ĐỨC HÙNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN385", name: "PHAN ĐÌNH GIÀU" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN386", name: "NGUYỄN VÕ TIẾN DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN387", name: "VÕ ĐỨC HOÀNG DUY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN388", name: "HOÀNG QUANG DUY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN392", name: "BÙI CÔNG DUYỆT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN393", name: "TRẦN NHẬT THỊNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN394", name: "PHẠM ĐỨC ĐỊNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN396", name: "NGUYỄN NHỰT NGUYỆN" ,part: "BAO"},	
+{ id: "BRYCENVN397", name: "TRẦN ĐÌNH TẦN" ,part: "GA"},	
+{ id: "BRYCENVN399", name: "NGUYỄN HUY QUỐC THỊNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN400", name: "NGUYỄN VĂN PHÚC" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN401", name: "DIÊU ĐỨC ĐẠT" ,part: "BAO"},	
+{ id: "BRYCENVN402", name: "ĐOÀN VĂN KHAI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN403", name: "NGUYỄN THỊ LỆ THƠ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN407", name: "TRẦN VĂN BẢO DUY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN408", name: "NGUYỄN HUYỀN TÔN NỮ THẢO TRINH" ,part: "GA"},	
+{ id: "BRYCENVN410", name: "LÊ BẢO HOÀNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN412", name: "LƯƠNG VĂN LÝ" ,part: "TDS"},	
+{ id: "BRYCENVN414", name: "HUỲNH VĂN VINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN415", name: "PHAN HỮU PHONG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN417", name: "NGUYỄN ĐỨC QUỲNH ANH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN418", name: "TRẦN VĂN MIN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN419", name: "MAI VĂN PHÚC THỊNH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN426", name: "HỒ NGỌC TÔN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN427", name: "ĐẶNG HÙNG QUÂN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN429", name: "ĐÀO XUÂN TRÍ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN430", name: "MAI CÔNG PHƯỚC" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN432", name: "VÕ ĐẠI LỘC" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN433", name: "HOÀNG ANH MINH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN434", name: "HUỲNH THỊ PHƯƠNG NGÂN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN436", name: "ĐỖ TRỌNG ĐẠI DƯƠNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVNTN441", name: "MAI VĂN HẢI " ,part: "DEV-EMS"},	
+{ id: "BRYCENVN442", name: "NGUYỄN XUÂN QUÝ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN445", name: "HOÀNG ĐỨC KHANH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN446", name: "LÝ THANH TÙNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN447", name: "HỒ VĂN TRUNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN449", name: "NGUYỄN HỮU TIẾN" ,part: "BAO"},	
+{ id: "BRYCENVN450", name: "HỒ XUÂN THANH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN451", name: "HUỲNH KIM LẬP" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN453", name: "TRẦN QUANG HẢI" ,part: "BAO"},	
+{ id: "BRYCENVN454", name: "NGUYỄN CHƠN LỢI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN455", name: "HÀ VĂN LUYN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN457", name: "TRƯƠNG TẤT TUẤN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN459", name: "TRẦN QUANG VINH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN461", name: "HỒ TUẤN ANH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN266", name: "PHẠM VĂN THẠCH" ,part: "GA"},	
+{ id: "BRYCENVN463", name: "HUỲNH TRỌNG THIỆN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN464", name: "TRẦN XUÂN TUẤN THÀNH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN465", name: "HUỲNH THỊ THÙY DƯƠNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN466", name: "NGUYỄN BẢO HƯNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN468", name: "TRƯƠNG THOẠI MINH ĐỨC" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN469", name: "NGUYỄN PHƯỚC QUÝ QUANG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN471", name: "NGÔ ĐỨC MINH NHẬT" ,part: "DEV-BAS"},	
+{ id: "BRYCENVNTN475", name: "NGUYỄN THANH LONG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN476", name: "DƯƠNG TẤN DŨNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN477", name: "MAI VĂN LONG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN478", name: "HỒ HỮU HUY" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN479", name: "TRƯƠNG XUÂN TRUNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN480", name: "TRẦN ĐÌNH QUANG VINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN481", name: "LÊ TRUNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN482", name: "LÊ XUÂN LỘC" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN483", name: "NGUYỄN XUÂN THẮNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN484", name: "NGUYỄN MINH TÂM" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN487", name: "LẠI HỮU PHƯƠNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN488", name: "LÊ CẢNH VĂN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN489", name: "TRẦN PHÁP" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN490", name: "NGUYỄN PHAN BÍCH LOAN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN493", name: "NGUYỄN TẤN TÔN THẤT ĐỖ VŨ" ,part: "TDS"},	
+{ id: "BRYCENVNTN496", name: "PHẠM HUY CƯỜNG" ,part: "TDS"},	
+{ id: "BRYCENVN497", name: "NGUYỄN VĨNH AN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN499", name: "HỒ LÝ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10000", name: "NGUYỄN THỊ NGỌC HƯỜNG" ,part: "BPO"},	
+{ id: "BRYCENVN10001", name: "TRƯƠNG VĂN QUỐC ANH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10003", name: "PHAN THỊ THÙY LINH" ,part: "BPO"},	
+{ id: "BRYCENVN10006", name: "ĐẶNG VĂN TÚ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10008", name: "TỐNG VIẾT THANH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10009", name: "NGUYỄN VĂN LỄ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10010", name: "NGUYỄN LUÔN MONG ĐỔ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10011", name: "CHÂU ANH KIỆT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10012", name: "PHẠM HÙNG XUÂN SANG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10013", name: "NGUYỄN NGỌC ĐỨC" ,part: "TDS"},	
+{ id: "BRYCENVN10014", name: "NGÔ THỊ THU THẢO" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10017", name: "NGUYỄN HỮU MINH NHẬT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10018", name: "PHAN VĂN HƯNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10019", name: "NGUYỄN KHẮC TRUNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10020", name: "NGUYỄN PHƯỚC DUY" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10021", name: "LÊ HOÀI DIỆU LINH" ,part: "BPO"},	
+{ id: "BRYCENVN10023", name: "NGUYỄN THỊ NGỌC UYÊN" ,part: "BPO"},	
+{ id: "BRYCENVN10024", name: "SỦ THÀNH CÔNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10027", name: "VÕ XUÂN PHƯƠNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10028", name: "NGUYỄN HUYỂN TRÂN" ,part: "BPO"},	
+{ id: "BRYCENVN10029", name: "LÊ VĂN HÙNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10030", name: "NGUYỄN PHÚC AN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10031", name: "NGUYỄN DUY KHIÊM" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10034", name: "NGUYỄN HỒNG THIẾT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10035", name: "HỒ ĐÌNH THI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10036", name: "HỒ TẤN PHÁT" ,part: "BPO"},	
+{ id: "BRYCENVN10037", name: "NGUYỄN GIANG PHƯƠNG LONG" ,part: "BPO"},	
+{ id: "BRYCENVN10038", name: "TRẦN PHƯỚC HÙNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10039", name: "TRƯƠNG BÁ NHẬT HOÀNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10040", name: "NGÔ THỊ VIỆT ANH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10041", name: "BÙI VĨNH HOÀNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10042", name: "PHẠM DUY BÁCH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10043", name: "HOÀNG PHẠM THANH BÌNH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10044", name: "DƯƠNG TƯỜNG VY" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10045", name: "NGUYỄN KHÁNH HUY" ,part: "BPO"},	
+{ id: "BRYCENVNTN10046", name: "LÊ ĐÌNH HOÀNG SƠN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10047", name: "LÊ NGUYỄN THIỆN BÌNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10048", name: "NGÔ THỊ HƯỜNG" ,part: "TDS"},	
+{ id: "BRYCENVN10049", name: "LÊ VĂN HOÀNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10050", name: "BÙI MINH TIẾN" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10051", name: "TRƯƠNG VĂN THIÊN TÂM" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10052", name: "PHAM ĐĂNG KHOA" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10053", name: "HỒ ĐĂNG KHẢI" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10054", name: "NGUYỄN ĐÌNH HẢI TRIỀU" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10056", name: "HOÀNG THỊNH" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10057", name: "VÕ QUANG VŨ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVNTN10058", name: "TRẦN QUANG LINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10059", name: "ĐẶNG PHƯỚC HÙNG" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10060", name: "TRẦN HỮU SƠN" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10061", name: "NGÔ VĂN HẢI" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10063", name: "LÊ PHI PHÁT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10064", name: "THÁI THANH NHẬT" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10065", name: "NGUYỄN LÊ TÍN TRÍ" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10066", name: "NGUYỄN PHAN ANH THƯ" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10067", name: "LÊ THỊ THẮM" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10068", name: "TỐNG PHƯỚC THẮNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVN10070", name: "VÕ ĐỨC MINH TÂM" ,part: "BPO"},	
+{ id: "BRYCENVN10071", name: "ĐẶNG THỊ QUỲNH CHI" ,part: "BPO"},	
+{ id: "BRYCENVN10072", name: "NGUYỄN TRẦN XUÂN HUY" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10073", name: "LÊ ĐÌNH HIẾU" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10074", name: "HOÀNG TRỌNG LINH" ,part: "DEV-BAS"},	
+{ id: "BRYCENVN10075", name: "TRẦN QUỐC CƯỜNG" ,part: "DEV-EMS"},	
+{ id: "BRYCENVNTN10077", name: "NGUYỄN CHÂU VI" ,part: "DEV-EMS"}
+
+];
+
+function getTicket(id) {
+    const m = id.match(/\d+$/);
+    return m ? m[0].padStart(5, '0') : '00000';
+}
+
+// ────────────────────────────────────────────
+//  STATE
+// ────────────────────────────────────────────
+let tickets = [];      // remaining tickets
+let results = [];      // winners list
+let isSpinning = false;
+let spinTimer = null;  // setInterval handle
+let lockTimers = [];   // setTimeout handles
+
+// ────────────────────────────────────────────
+//  INIT
+// ────────────────────────────────────────────
+function init() {
+    tickets = EMPLOYEES.map(e => ({ id: e.id, name: e.name, part: e.part || '', ticket: getTicket(e.id) }));
+}
+
+
+function renderResults() {
+    const list = document.getElementById('resultsList');
+    if (results.length === 0) {
+        list.innerHTML = '<div class="empty-msg">Chưa có kết quả</div>';
+        return;
+    }
+    let winnerIdx = 0;
+    list.innerHTML = results.map(r => {
+        if (r.type === 'divider') {
+            return `<div class="result-divider"><span>✦ CHUYỂN GIẢI ✦</span></div>`;
+        }
+        winnerIdx++;
+        const partBadge = r.part ? `<span class="rpart">${r.part}</span>` : '';
+        return `
+        <div class="result-item">
+            <div class="result-item-top">
+                <span class="idx">#${winnerIdx}</span>
+                <span class="rname">${r.name}</span>
+            </div>
+            <div class="result-item-bottom">
+                ${partBadge}
+                <span class="rticket">${r.ticket}</span>
+            </div>
+        </div>`;
+    }).join('');
+    list.scrollTop = 0;
+}
+
+function addDivider() {
+    if (results.length === 0) return;
+    // Không thêm 2 divider liên tiếp
+    if (results[0].type === 'divider') return;
+    results.unshift({ type: 'divider' });
+    renderResults();
+}
+
+// ────────────────────────────────────────────
+//  SPIN
+// ────────────────────────────────────────────
+function startSpin() {
+    if (isSpinning) return;
+    if (tickets.length === 0) {
+        alert('🎉 Đã hết vé số! Chương trình kết thúc.');
+        return;
+    }
+
+    isSpinning = true;
+    document.getElementById('btnSpin').disabled = true;
+
+    // Pick winner
+    const idx    = Math.floor(Math.random() * tickets.length);
+    const winner = tickets[idx];
+    const digits = winner.ticket.split('');
+
+    // Reset all boxes to spinning state
+    for (let i = 0; i < 5; i++) {
+        const b = document.getElementById(`box${i}`);
+        b.className = 'number-box spinning';
+        b.textContent = '0';
+    }
+
+    // Clear winner display
+    document.getElementById('winnerPart').textContent = '';
+    document.getElementById('winnerName').textContent = '---';
+    document.getElementById('winnerTicket').textContent = '';
+
+    // Cycle counter per box (all spin together)
+    const counters = [0, 0, 0, 0, 0];
+    const locked   = [false, false, false, false, false];
+
+    spinTimer = setInterval(() => {
+        for (let i = 0; i < 5; i++) {
+            if (!locked[i]) {
+                counters[i] = (counters[i] + 1) % 10;
+                document.getElementById(`box${i}`).textContent = counters[i];
+            }
+        }
+    }, 75);
+
+    // Lock each box sequentially every 2 seconds
+    for (let i = 0; i < 5; i++) {
+        const t = setTimeout(() => {
+            locked[i] = true;
+            const box = document.getElementById(`box${i}`);
+            box.textContent = digits[i];
+            box.className = 'number-box locked';
+
+            if (i === 4) {
+                // All done
+                clearInterval(spinTimer);
+                spinTimer = null;
+
+                setTimeout(() => {
+                    // Show winner
+                    document.getElementById('winnerPart').textContent = winner.part || '';
+                    document.getElementById('winnerName').textContent = winner.name;
+                    document.getElementById('winnerTicket').textContent = `${winner.id}`;
+
+                    // Remove from pool
+                    tickets.splice(idx, 1);
+
+                    // Add to results
+                    results.unshift({ name: winner.name, part: winner.part, ticket: winner.ticket });
+                    renderResults();
+
+                    launchFireworks();
+
+                    isSpinning = false;
+                    document.getElementById('btnSpin').disabled = false;
+                }, 600);
+            }
+        }, (i + 1) * 2500);
+
+        lockTimers.push(t);
+    }
+}
+
+// ────────────────────────────────────────────
+//  RESET
+// ────────────────────────────────────────────
+function resetGame() {
+    // Stop any running spin
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+    lockTimers.forEach(t => clearTimeout(t));
+    lockTimers = [];
+    isSpinning = false;
+
+    // Clear results list
+    results = [];
+    renderResults();
+
+    // Clear number boxes
+    for (let i = 0; i < 5; i++) {
+        const b = document.getElementById(`box${i}`);
+        b.className = 'number-box';
+        b.textContent = '-';
+    }
+
+    // Clear winner display
+    document.getElementById('winnerPart').textContent = '';
+    document.getElementById('winnerName').textContent = '---';
+    document.getElementById('winnerTicket').textContent = '';
+
+    // Restore full ticket list
+    document.getElementById('btnSpin').disabled = false;
+    init();
+}
+
+// ────────────────────────────────────────────
+//  FIREWORKS
+// ────────────────────────────────────────────
+function launchFireworks() {
+    const colors = ['#FF0000','#FFD700','#00FF66','#FF6600','#FF44FF','#44FFFF'];
+    for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+            const d = document.createElement('div');
+            d.className = 'firework-dot';
+            d.style.left = (10 + Math.random() * 80) + 'vw';
+            d.style.top  = (5  + Math.random() * 60) + 'vh';
+            const c = colors[Math.floor(Math.random() * colors.length)];
+            d.style.background  = c;
+            d.style.boxShadow   = `0 0 8px 4px ${c}`;
+            document.body.appendChild(d);
+            setTimeout(() => d.remove(), 1300);
+        }, i * 80);
+    }
+}
+
+// ────────────────────────────────────────────
+//  WEBSOCKET — nhận lệnh từ remote control
+// ────────────────────────────────────────────
+(function connectDisplayWS() {
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const ws    = new WebSocket(`${proto}://${location.host}/?type=display`);
+
+    ws.onmessage = e => {
+        try {
+            const msg = JSON.parse(e.data);
+            if (msg.action === 'spin') startSpin();
+        } catch {}
+    };
+
+    ws.onclose = () => setTimeout(connectDisplayWS, 2000);
+    ws.onerror = () => ws.close();
+})();
+
+// ────────────────────────────────────────────
+//  START
+// ────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

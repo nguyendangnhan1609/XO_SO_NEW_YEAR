@@ -1,0 +1,21 @@
+services:
+  web:
+    image: node:18-alpine
+    container_name: xoso_new_year
+    working_dir: /app
+    command: sh -c "npm install --production --silent && node server.js"
+    ports:
+      - "5555:3000"
+    volumes:
+      - ./server.js:/app/server.js:ro
+      - ./package.json:/app/package.json:ro
+      - ./index.html:/app/index.html:ro
+      - ./control.html:/app/control.html:ro
+      - ./images:/app/images:ro
+      - ./logo:/app/logo:ro
+      - ./background:/app/background:ro
+      - node_modules:/app/node_modules
+    restart: unless-stopped
+
+volumes:
+  node_modules:
